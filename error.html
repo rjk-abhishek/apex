@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unable to Setup Product</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#243149}
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:32px 18px;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 12% 35%, rgba(86,174,224,.16), transparent 25%),
+        radial-gradient(circle at 92% 20%, rgba(62,159,212,.18), transparent 29%),
+        linear-gradient(135deg,#f7fafc 0%,#eef6fb 50%,#dcecf6 100%);
+      position:relative;
+    }
+
+    .dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#8bd2f2}
+    .d1{top:20px;left:45%}.d2{top:112px;left:30%}.d3{top:191px;right:29%}
+    .d4{top:335px;right:8%}.d5{bottom:70px;left:20%}
+
+    .orbit{
+      position:absolute;
+      top:40px;
+      left:50%;
+      transform:translateX(-50%);
+      width:122px;height:122px;border:2px solid #0b9fd9;border-radius:50%;
+    }
+    .orbit:before{
+      content:"";position:absolute;inset:9px;border:2px solid #0b9fd9;border-radius:50%;
+    }
+    .orbit:after{
+      content:"!";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:39px;height:39px;border:3px solid #0b9fd9;border-radius:50%;
+      display:grid;place-items:center;color:#0b9fd9;font-size:18px;font-weight:700;
+      background:#f5fafc;
+    }
+
+    .card{
+      width:min(600px,100%);
+      margin-top:95px;
+      background:rgba(255,255,255,.97);
+      border-radius:20px;
+      padding:40px 40px 40px;
+      box-shadow:0 22px 55px rgba(34,71,102,.15);
+    }
+
+    .code{
+      display:inline-block;
+      background:#e8f6fc;
+      color:#0797d2;
+      padding:8px 16px;
+      border-radius:18px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.2px;
+      margin-bottom:22px;
+    }
+
+    h1{font-size:28px;line-height:1.2;margin:0 0 12px;color:#202d43}
+    .subtitle{font-size:16px;line-height:1.55;color:#657894;margin:0 0 25px}
+
+    .warning{
+      border:1px solid #ffbe38;
+      background:#fffaf0;
+      border-radius:12px;
+      padding:15px 16px;
+      display:flex;
+      gap:12px;
+      color:#a64b00;
+      font-size:14px;
+      line-height:1.45;
+      margin-bottom:24px;
+    }
+    .warning-icon{
+      flex:0 0 auto;
+      color:#f29b00;
+      font-size:20px;
+      line-height:1;
+    }
+
+    h2{font-size:16px;margin:0 0 8px;color:#26354c}
+    .body-text{font-size:14px;line-height:1.6;color:#617492;margin:0 0 24px}
+
+    .support-title{font-size:16px;font-weight:700;margin:0 0 10px}
+    .support{
+      border:1px solid #b8e2f5;
+      background:#eff9fd;
+      border-radius:11px;
+      text-align:center;
+      padding:16px 12px;
+      margin-bottom:27px;
+    }
+    .support small{
+      display:block;
+      color:#5d7695;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+      margin-bottom:8px;
+    }
+    .phone{
+      color:#0499d6;
+      text-decoration:none;
+      font-size:23px;
+      font-weight:800;
+    }
+
+    .back{
+      width:100%;
+      height:46px;
+      border:0;
+      border-radius:10px;
+      background:linear-gradient(90deg,#079bd3,#087fb3);
+      color:#fff;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .back:hover{filter:brightness(1.04)}
+    .arrow{font-size:19px;vertical-align:-1px;margin-right:7px}
+
+    @media(max-width:620px){
+      body{padding:20px 14px}
+      .orbit{top:20px;transform:translateX(-50%) scale(.8)}
+      .card{margin-top:72px;padding:30px 23px}
+      h1{font-size:25px}
+      .phone{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <span class="dot d1"></span>
+  <span class="dot d2"></span>
+  <span class="dot d3"></span>
+  <span class="dot d4"></span>
+  <span class="dot d5"></span>
+
+  <div class="orbit" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="code">PRDRIVER278</div>
+
+    <h1>Unable to Setup Product</h1>
+    <p class="subtitle">
+      Your key is redeemed successfully but the setup cannot be started.
+    </p>
+
+    <div class="warning">
+      <div class="warning-icon">⚠</div>
+      <div>Do not try again or turn off your device. You might lose your product key.</div>
+    </div>
+
+    <h2>What happened?</h2>
+    <p class="body-text">
+      The Error occurs because of Home Network XML Core Services (XML).
+      XML is a set of services that allow applications written in JScript,
+      VBScript, or Microsoft Office development tools to build Windows-native
+      XML-based applications.
+    </p>
+
+    <!-- <div class="support-title">Contact Customer Support</div> -->
+
+    <!-- <div class="support">
+      <small>FOR INSTANT HELP CALL US NOW TO RESOLVE THE ISSUES</small>
+      <a class="phone" href="tel:+18772015827">USA : +1-(877)-201-5827</a>
+    </div> -->
+
+    <button class="back" type="button" onclick="goBack()">
+      <span class="arrow">←</span> Go Back
+    </button>
+  </main>
+
+  <script>
+    function goBack(){
+      // if(history.length > 1){
+      //   history.back();
+      // }else{
+      //   window.location.href = "hp.html";
+      // }
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printer Setup</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #286cf0;
+      --blue-dark: #1f5fd8;
+      --blue-light: #eaf2ff;
+      --text: #1e2a3b;
+      --muted: #5c6b80;
+      --border: #e3ebf7;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 30%, rgba(74, 139, 255, 0.08), transparent 20%),
+        radial-gradient(circle at 93% 25%, rgba(74, 139, 255, 0.09), transparent 22%),
+        linear-gradient(135deg, #f5f9ff 0%, #eef5ff 48%, #f8fbff 100%);
+      overflow-x: hidden;
+    }
+
+    /* Decorative background circles */
+    .background-circle {
+      position: fixed;
+      border: 2px solid rgba(74, 139, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .circle-one {
+      width: 280px;
+      height: 280px;
+      left: -80px;
+      top: 75px;
+    }
+
+    .circle-two {
+      width: 160px;
+      height: 160px;
+      right: -30px;
+      top: 535px;
+    }
+
+    .circle-three {
+      width: 220px;
+      height: 80px;
+      right: -30px;
+      top: 155px;
+      border-radius: 50%;
+    }
+
+    .circle-three::before,
+    .circle-three::after {
+      content: "";
+      position: absolute;
+      inset: 12px -1px;
+      border: 2px solid rgba(74, 139, 255, 0.055);
+      border-radius: 50%;
+    }
+
+    .circle-three::after {
+      inset: 24px -1px;
+    }
+
+    .small-dot {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: #b8d3ff;
+      border-radius: 50%;
+    }
+
+    .dot-one {
+      left: 9.5%;
+      top: 17%;
+    }
+
+    .dot-two {
+      right: 7%;
+      top: 58%;
+    }
+
+    .dot-three {
+      left: 4.5%;
+      top: 73%;
+    }
+
+    /* Main container */
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 56px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrapper {
+      width: min(1050px, 100%);
+    }
+
+    /* Main card */
+    .main-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 24px;
+      padding: 32px 50px 30px;
+      box-shadow:
+        0 20px 60px rgba(44, 91, 156, 0.10),
+        0 2px 10px rgba(44, 91, 156, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* Decorative dots */
+    .grid-dots {
+      position: absolute;
+      left: 33px;
+      top: 25px;
+      width: 35px;
+      display: grid;
+      grid-template-columns: repeat(3, 5px);
+      gap: 7px;
+    }
+
+    .grid-dots span {
+      width: 5px;
+      height: 5px;
+      background: #b9cce5;
+      border-radius: 50%;
+    }
+
+    /* Printer icon */
+    .printer-area {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 19px;
+    }
+
+    .printer-orbit {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #e5efff;
+      box-shadow:
+        0 0 0 7px rgba(42, 111, 239, 0.035),
+        0 0 0 14px rgba(42, 111, 239, 0.025);
+    }
+
+    .printer-orbit::before {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--blue);
+      border-radius: 50%;
+      left: -2px;
+      bottom: 25px;
+      box-shadow: 0 0 0 3px rgba(42, 111, 239, 0.08);
+    }
+
+    .printer-orbit::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: var(--blue);
+      border-radius: 50%;
+      right: 8px;
+      bottom: 10px;
+    }
+
+    .printer-circle {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #347cf4, #2267e3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 8px 18px rgba(42, 111, 239, 0.22);
+    }
+
+    .printer-icon {
+      width: 29px;
+      height: 29px;
+    }
+
+    /* Heading area */
+    .help-pill {
+      width: fit-content;
+      margin: 0 auto 17px;
+      padding: 8px 22px;
+      border-radius: 30px;
+      border: 1px solid #cddfff;
+      background: #eff5ff;
+      color: #2468e9;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .help-pill .dot {
+      width: 7px;
+      height: 7px;
+      background: #77a8ff;
+      border-radius: 50%;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: clamp(27px, 3vw, 32px);
+      line-height: 1.28;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: #1d293b;
+      margin-bottom: 41px;
+    }
+
+    h1 a {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    /* Tiny slider decoration */
+    .slider-decoration {
+      position: absolute;
+      top: 308px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-decoration span {
+      width: 31px;
+      height: 3px;
+      background: linear-gradient(to right,
+          transparent,
+          #e6edf7,
+          transparent);
+    }
+
+    .slider-decoration .active {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 3px rgba(42, 111, 239, 0.04);
+    }
+
+    /* Printer brands */
+    .brands {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .brand-card {
+      min-height: 226px;
+      background: #fff;
+      border: 1px solid #edf1f6;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(35, 60, 100, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 21px 14px 16px;
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(35, 80, 145, 0.12);
+      border-color: #d6e5ff;
+    }
+
+    .brand-logo {
+      width: 110px;
+      height: 110px;
+      border: 1px solid #e5ebf2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 11px;
+      background: #fff;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 10px;
+    }
+
+    .arrow-button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #e1eaf6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--blue);
+      background: white;
+      transition: 0.2s;
+    }
+
+    .brand-card:hover .arrow-button {
+      color: white;
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .arrow {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Brand logos */
+    .hp-logo {
+      color: #00a4e4;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      font-style: italic;
+    }
+
+    .hp-logo span {
+      display: inline-block;
+      border-radius: 50%;
+      background: #08a6e2;
+      color: white;
+      width: 50px;
+      height: 50px;
+      line-height: 50px;
+      text-align: center;
+      letter-spacing: -2px;
+    }
+
+    .canon-logo {
+      color: #d60000;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .epson-logo {
+      color: #0654a6;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .epson-logo::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 2px;
+      background: #0654a6;
+      margin-top: 2px;
+    }
+
+    .brother-logo {
+      color: #0755a4;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+
+    /* Support */
+    .support {
+      width: min(500px, 100%);
+      height: 54px;
+      margin: 23px auto 0;
+      border-radius: 30px;
+      background: #f0f6ff;
+      border: 1px solid #d5e5ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 11px;
+      color: #40526c;
+      font-size: 13px;
+    }
+
+    .support-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(42, 111, 239, 0.2);
+    }
+
+    .support-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .support-divider {
+      height: 18px;
+      width: 1px;
+      background: #cbd8e9;
+      margin: 0 2px;
+    }
+
+    .phone {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .phone:hover {
+      text-decoration: underline;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 20px;
+      padding: 0 35px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 11px;
+      background: #eaf2ff;
+      border: 1px solid #d3e3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+    }
+
+    .feature-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .feature-text {
+      font-size: 12px;
+      color: #617087;
+      line-height: 1.4;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .main-card {
+        padding: 30px 25px;
+      }
+
+      .brands {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 10px;
+      }
+
+      .slider-decoration {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 25px 12px;
+      }
+
+      .main-card {
+        padding: 28px 16px 25px;
+        border-radius: 18px;
+      }
+
+      .grid-dots {
+        left: 18px;
+      }
+
+      h1 {
+        font-size: 25px;
+        margin-bottom: 30px;
+      }
+
+      .help-pill {
+        font-size: 11px;
+        padding: 7px 14px;
+      }
+
+      .brands {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .brand-card {
+        min-height: 195px;
+        padding-top: 16px;
+      }
+
+      .brand-logo {
+        width: 88px;
+        height: 88px;
+      }
+
+      .support {
+        height: auto;
+        min-height: 54px;
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        font-size: 11px;
+      }
+
+      .phone {
+        font-size: 12px;
+      }
+
+      .features {
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Decorative background -->
+  <div class="background-circle circle-one"></div>
+  <div class="background-circle circle-two"></div>
+  <div class="background-circle circle-three"></div>
+
+  <div class="small-dot dot-one"></div>
+  <div class="small-dot dot-two"></div>
+  <div class="small-dot dot-three"></div>
+
+  <main class="page">
+
+    <div class="wrapper">
+
+      <section class="main-card">
+
+        <!-- Decorative dots -->
+        <div class="grid-dots">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Printer icon -->
+        <div class="printer-area">
+          <div class="printer-orbit">
+            <div class="printer-circle">
+              <svg class="printer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V3h12v6" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 14h12v7H6z" />
+                <path d="M17 12h.01" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Help message -->
+        <div class="help-pill">
+          <span class="dot"></span>
+          We are here to help you setup your printer
+        </div>
+
+        <!-- Heading -->
+        <h1>
+          To start printer setup,<br />
+          please
+          <a href="#printers">select your printer</a>
+        </h1>
+
+        <div class="slider-decoration">
+          <span></span>
+          <span class="active"></span>
+          <span></span>
+        </div>
+
+        <!-- Printer brands -->
+        <div class="brands" id="printers">
+
+          <!-- HP -->
+          <div class="brand-card" onclick="selectPrinter('HP')">
+            <div class="brand-logo">
+              <div class="hp-logo">
+                <span>hp</span>
+              </div>
+            </div>
+
+            <div class="brand-name">HP</div>
+
+            <div class="arrow-button">
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Canon -->
+          <div class="brand-card" onclick="selectPrinter('Canon')">
+            <div class="brand-logo">
+              <div class="canon-logo">Canon</div>
+            </div>
+
+            <div class="brand-name">Canon</div>
+
+            <div class="arrow-button">
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Epson -->
+          <div class="brand-card" onclick="selectPrinter('Epson')">
+            <div class="brand-logo">
+              <div class="epson-logo">EPSON</div>
+            </div>
+
+            <div class="brand-name">Epson</div>
+
+            <div class="arrow-button">
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Brother -->
+          <div class="brand-card" onclick="selectPrinter('Brother')">
+            <div class="brand-logo">
+              <div class="brother-logo">brother</div>
+            </div>
+
+            <div class="brand-name">Brother</div>
+
+            <div class="arrow-button">
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Support -->
+        <!-- <div class="support">
+
+          <div class="support-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M4 14a8 8 0 0 1 16 0" />
+              <path d="M18 19a2 2 0 0 1-2 2h-2" />
+              <path d="M4 14v3a2 2 0 0 0 2 2h1v-5H4z" />
+              <path d="M20 14v3a2 2 0 0 1-2 2h-1v-5h3z" />
+            </svg>
+          </div>
+
+          <span>For Immediate Support contact :</span>
+
+          <div class="support-divider"></div>
+
+          <a class="phone" href="tel:+18772015827">
+            +1-(877)-201-5827
+          </a>
+
+        </div> -->
+
+      </section>
+
+      <!-- Features -->
+      <section class="features">
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.8 7.5 9.5 4.4-1.7 7.5-5 7.5-9.5V6L12 3z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="feature-title">Secure &amp; Safe</div>
+            <div class="feature-text">Your data is always protected.</div>
+          </div>
+        </div>
+
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="feature-title">Quick &amp; Easy Setup</div>
+            <div class="feature-text">Get started in just a few steps.</div>
+          </div>
+        </div>
+
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 2.5 2.5L16 9" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="feature-title">Trusted Support</div>
+            <div class="feature-text">We're here when you need us.</div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+
+  <script>
+    function selectPrinter(printer) {
+      console.log("Selected printer:", printer);
+
+      if (printer === "HP") {
+        window.location.href = "hp.html";
+      }
+
+      if (printer === "Canon") {
+        window.location.href = "canon.html";
+      }
+
+      if (printer === "Epson") {
+        window.location.href = "epson.html";
+      }
+
+      if (printer === "Brother") {
+        window.location.href = "brother.html";
+      }
+
+      // alert("You selected " + printer + " printer.");
+    }
+  </script>
+
+</body>
+
+</html>
