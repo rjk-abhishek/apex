@@ -1,143 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Getting Your Printer Software Ready</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Arial,Helvetica,sans-serif}
-body{
-  background:radial-gradient(circle at 50% 42%,#fff 0,#f7f9fc 48%,#dfeaf5 100%);
-  color:#243147;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.page{
-  width:100%;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:30px;
-}
-.content{
-  width:min(720px,92vw);
-  transform:translateY(-25px);
-}
-.loader{
-  width:96px;
-  height:96px;
-  margin:0 auto 48px;
-  border:3px solid #d6e0eb;
-  border-top-color:#17629b;
-  border-radius:50%;
-  position:relative;
-  animation:spin 1.2s linear infinite;
-}
-.loader:before,.loader:after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:7px;
-  height:34px;
-  background:#17629b;
-  border-radius:6px;
-  transform-origin:center bottom;
-}
-.loader:before{transform:translate(-50%,-100%) rotate(0deg)}
-.loader:after{transform:translate(-50%,-100%) rotate(60deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Your Printer Software Ready</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
 
-h1{
-  margin:0 0 7px;
-  font-size:28px;
-  font-weight:700;
-  letter-spacing:-.3px;
-}
-.subtitle{
-  margin:0 0 21px;
-  color:#657b98;
-  font-size:16px;
-}
-.progress{
-  width:265px;
-  height:6px;
-  margin:0 auto 38px;
-  background:#e3e9f0;
-  border-radius:99px;
-  overflow:hidden;
-}
-.progress span{
-  display:block;
-  width:8%;
-  height:100%;
-  background:#155b94;
-  border-radius:99px;
-  animation:progress 4.5s ease-in-out forwards;
-}
-@keyframes progress{
-  0%{width:8%}
-  45%{width:48%}
-  75%{width:73%}
-  100%{width:100%}
-}
-.features{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:30px;
-  color:#607695;
-  font-size:14px;
-}
-.feature{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  white-space:nowrap;
-}
-.icon{
-  color:#075c9f;
-  font-size:19px;
-  line-height:1;
-}
-@media(max-width:600px){
-  .content{transform:none}
-  .loader{margin-bottom:38px}
-  h1{font-size:23px}
-  .features{gap:16px;flex-direction:column}
-}
-</style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 42%, #fff 0, #f7f9fc 48%, #dfeaf5 100%);
+      color: #243147;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .content {
+      width: min(720px, 92vw);
+      transform: translateY(-25px);
+    }
+
+    .loader {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 48px;
+      border: 3px solid #d6e0eb;
+      border-top-color: #17629b;
+      border-radius: 50%;
+      position: relative;
+      animation: spin 1.2s linear infinite;
+    }
+
+    .loader:before,
+    .loader:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 34px;
+      background: #17629b;
+      border-radius: 6px;
+      transform-origin: center bottom;
+    }
+
+    .loader:before {
+      transform: translate(-50%, -100%) rotate(0deg)
+    }
+
+    .loader:after {
+      transform: translate(-50%, -100%) rotate(60deg)
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    .subtitle {
+      margin: 0 0 21px;
+      color: #657b98;
+      font-size: 16px;
+    }
+
+    .progress {
+      width: 265px;
+      height: 6px;
+      margin: 0 auto 38px;
+      background: #e3e9f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      width: 8%;
+      height: 100%;
+      background: #155b94;
+      border-radius: 99px;
+      animation: progress 4.5s ease-in-out forwards;
+    }
+
+    @keyframes progress {
+      0% {
+        width: 8%
+      }
+
+      45% {
+        width: 48%
+      }
+
+      75% {
+        width: 73%
+      }
+
+      100% {
+        width: 100%
+      }
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      color: #607695;
+      font-size: 14px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .icon {
+      color: #075c9f;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    @media(max-width:600px) {
+      .content {
+        transform: none
+      }
+
+      .loader {
+        margin-bottom: 38px
+      }
+
+      h1 {
+        font-size: 23px
+      }
+
+      .features {
+        gap: 16px;
+        flex-direction: column
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main class="page">
-  <section class="content">
-    <div class="loader" aria-label="Loading"></div>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18400634312">
+  </script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
 
-    <h1>Getting Your Printer Software Ready</h1>
-    <p class="subtitle">Please Wait...</p>
+    gtag('config', 'AW-18400634312');
+  </script>
 
-    <div class="progress" aria-label="Loading progress">
-      <span></span>
-    </div>
+  <main class="page">
+    <section class="content">
+      <div class="loader" aria-label="Loading"></div>
 
-    <div class="features">
-      <div class="feature"><span class="icon">✓</span><span>Secure Connection</span></div>
-      <div class="feature"><span class="icon">◷</span><span>Quick Setup</span></div>
-      <div class="feature"><span class="icon">♢</span><span>100% Safe</span></div>
-    </div>
-  </section>
-</main>
+      <h1>Getting Your Printer Software Ready</h1>
+      <p class="subtitle">Please Wait...</p>
 
-<script>
-// Keep the buffer visible briefly, then continue to the existing error page.
-setTimeout(function(){
-  window.location.href = "error.html";
-}, 4500);
-</script>
+      <div class="progress" aria-label="Loading progress">
+        <span></span>
+      </div>
+
+      <div class="features">
+        <div class="feature"><span class="icon">✓</span><span>Secure Connection</span></div>
+        <div class="feature"><span class="icon">◷</span><span>Quick Setup</span></div>
+        <div class="feature"><span class="icon">♢</span><span>100% Safe</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Keep the buffer visible briefly, then continue to the existing error page.
+    setTimeout(function () {
+      window.location.href = "error.html";
+    }, 4500);
+  </script>
 </body>
+
 </html>
