@@ -51,15 +51,24 @@ export default {
           );
         }
 
-        /*
-         * For now, log the submitted lead.
-         *
-         * Later you can replace this section with:
-         * - Email
-         * - WhatsApp
-         * - D1
-         * - CRM
-         */
+        const leadId =
+          "lead:" +
+          Date.now() +
+          ":" +
+          crypto.randomUUID();
+
+        // Lead data
+        const lead = {
+          id: leadId,
+          name,
+          phone,
+          email,
+          model,
+          source,
+          submitted_at: submittedAt,
+          created_at: new Date().toISOString()
+        };
+
         console.log("NEW WEBSITE LEAD", {
           name,
           phone,
@@ -69,12 +78,17 @@ export default {
           submittedAt
         });
 
-        /*
-         * Successful response to hp.html
-         */
+        await env.Binding_test.put(
+          leadId,
+          JSON.stringify(lead)
+        );
+
+        console.log("NEW WEBSITE LEAD SAVED", leadId);
+
         return jsonResponse({
           success: true,
-          message: "Contact details received successfully."
+          message: "Contact details received successfully.",
+          id: leadId
         });
 
       } catch (error) {
