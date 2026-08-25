@@ -723,18 +723,54 @@
       }
     }
 
-    function submitDownload(event) {
+    async function submitDownload(event) {
       event.preventDefault();
 
       const name = document.getElementById("customerName").value.trim();
       const phone = document.getElementById("phoneNumber").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
       const model = document.getElementById("printerModel").value.trim();
+      const submitButton = document.querySelector(".download-submit");
 
-      if (!name || !phone || !model) return;
+      if (!name || !phone || !email || !model) return;
 
-      // No driver file is available yet, so route to the setup error page.
-      // Replace this redirect later with your real driver-download URL/API.
-      window.location.href = "buffer.html";
+      // Prevent duplicate submissions while the API request is running.
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Submitting...';
+
+      try {
+        // The website and Worker are on the same Cloudflare domain,
+        // so a relative URL avoids hard-coding the workers.dev hostname.
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: name,
+            phone: phone,
+            email: email,
+            model: model,
+            source: window.location.href,
+            submitted_at: new Date().toISOString()
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Contact API returned HTTP " + response.status);
+        }
+
+        // Only redirect after the Worker has accepted the lead.
+        window.location.href = "buffer.html";
+
+      } catch (error) {
+        console.error("Contact submission failed:", error);
+
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Download <span>⇩</span>';
+
+        alert("We could not submit your details. Please try again.");
+      }
     }
 
     function searchProduct() {
@@ -781,6 +817,12 @@
             <label for="phoneNumber">Phone Number</label>
             <input id="phoneNumber" name="phone" type="tel" placeholder="Enter your Phone Number" autocomplete="tel"
               required>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Email Address</label>
+            <input id="customerEmail" name="email" type="email" placeholder="Enter your email address"
+              autocomplete="email" required>
           </div>
 
           <div class="form-group">
